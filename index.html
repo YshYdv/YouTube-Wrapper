@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+
+  <!-- Roboto font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', Arial, sans-serif;
+      height: 100%;
+      width: 100%;
+      background-color: #fff;
+      color: #030303;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #181818;
+        color: #f9f9f9;
+      }
+      input {
+        background-color: #303030;
+        color: #fff;
+        border: 1px solid #555;
+      }
+      button {
+        background-color: #303030;
+        border: 1px solid #555;
+        color: #fff;
+      }
+      button:hover {
+        background-color: #3c3c3c;
+      }
+    }
+
+    /* Wrapper */
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* Logo + Heading */
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    #logo {
+      width: 150px;
+      margin-right: 10px; /* closer to title */
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    /* Search bar */
+    .search-container {
+      display: flex;
+      width: 60%;
+      max-width: 700px;
+    }
+
+    .search-container input {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 18px;
+      border-radius: 2px 0 0 2px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .search-container button {
+      padding: 14px 20px;
+      font-size: 18px;
+      border-radius: 0 2px 2px 0;
+      border: 1px solid #ccc;
+      border-left: none;
+      background-color: #f8f8f8;
+      cursor: pointer;
+    }
+
+    .search-container button:hover {
+      background-color: #e5e5e5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <img id="logo" src="favicon.svg" alt="Logo">
+      <h1>YouTube</h1>
+    </div>
+
+    <form class="search-container" id="searchForm">
+      <input type="text" id="searchBox" placeholder="Search">
+      <button type="submit">🔍</button>
+    </form>
+  </div>
+
+  <script>
+    // Search functionality
+    document.getElementById("searchForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent page reload
+      let query = document.getElementById("searchBox").value;
+      if (query.trim() !== "") {
+        // Redirect to YouTube search results
+        window.location.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
+      }
+    });
+  </script>
+</body>
+</html>
